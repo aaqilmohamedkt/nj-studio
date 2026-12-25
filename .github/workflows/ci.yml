@@ -16,3 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Check Python syntax across engine/
         run: python -m compileall -q engine/
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run tests
+        run: pytest tests/
