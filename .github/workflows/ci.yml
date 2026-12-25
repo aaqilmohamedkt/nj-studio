@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install TypeScript
-        run: npm install --no-save typescript @types/node @types/react react three @react-three/fiber @types/three
+        run: npm install --no-save typescript @types/node @types/react react three @react-three/fiber @types/three remotion
       - name: Type-check engine primitives and camera
         run: |
-              find engine/primitives engine/camera -name '*.ts' -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions --jsx react-jsx --types node,react --esModuleInterop
+              echo "import '@react-three/fiber';" > /tmp/r3f.d.ts && find engine/primitives engine/camera -name '*.ts' -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions --jsx react-jsx --types node,react --resolveJsonModule --noImplicitAny false /tmp/r3f.d.ts --esModuleInterop
