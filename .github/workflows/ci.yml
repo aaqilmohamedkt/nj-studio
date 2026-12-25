@@ -20,3 +20,15 @@ jobs:
         run: pip install pytest
       - name: Run tests
         run: pytest tests/
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install TypeScript
+        run: npm install --no-save typescript
+      - name: Type-check engine primitives and camera
+        run: npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions engine/primitives/*.ts engine/camera/*.ts
