@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: "20"
       - name: Install TypeScript
-        run: npm install --no-save typescript
+        run: npm install --no-save typescript @types/node @types/react
       - name: Type-check engine primitives and camera
         run: |
-              find engine/primitives engine/camera -name '*.ts' -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions
+              find engine/primitives engine/camera \( -name '*.ts' -o -name '*.tsx' \) -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions --jsx react-jsx --esModuleInterop
