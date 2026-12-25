@@ -31,4 +31,4 @@ jobs:
       - name: Install TypeScript
         run: npm install --no-save typescript
       - name: Type-check engine primitives and camera
-        run: npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions engine/primitives/*.ts engine/camera/*.ts
+                run: find engine/primitives engine/camera -name '*.ts' -print0 | xargs -0 npx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler --allowImportingTsExtensions
